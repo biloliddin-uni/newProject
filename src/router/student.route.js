@@ -1,0 +1,16 @@
+import { Router } from 'express';
+
+import controller from '../controller/student.controller.js';
+import { validate } from '../middleware/validate.js';
+import student from '../validation/student.validation.js';
+
+const router = Router();
+
+router
+  .post('/', validate(student.create), controller.create)
+  .get('/', controller.findAll)
+  .get('/:id', controller.findById)
+  .put('/:id', validate(student.update), controller.update)
+  .delete('/:id', controller.delete);
+
+export default router;
